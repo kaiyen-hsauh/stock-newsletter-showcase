@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台股盤後分析電子報 · 第 037 期 · 2026.06.26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;background:#ede9e0;color:#0a0a0a;line-height:1.6;font-size:19px;font-weight:600}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:root{
+  --paper:#ffffff;
+  --paper-soft:#faf8f4;
+  --paper-cream:#f5f3ee;
+  --ink:#0a0a0a;
+  --ink-2:#2a2a2a;
+  --ink-3:#5c5c5c;
+  --ink-mute:#9a9a9a;
+  --rule:#dcd8d0;
+  --rule-soft:#ebe8e0;
+  --vermillion:#c8302a;
+  --vermillion-deep:#9c1f1c;
+  --vermillion-bg:#fbeae9;
+  --jade:#1a7a4d;
+  --jade-bg:#e8f3ec;
+  --gold:#a07020;
+  --gold-bg:#f7eed5;
+}
+.page{max-width:1320px;margin:0 auto;background:var(--paper);box-shadow:0 0 0 1px rgba(0,0,0,0.04);position:relative}
+.masthead{background:var(--ink);color:#fff;padding:14px 56px;display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;border-bottom:3px solid var(--vermillion)}
+.masthead .brand{display:flex;align-items:center;gap:14px;font-weight:700}
+.masthead .brand-mark{width:28px;height:28px;background:var(--vermillion);display:inline-flex;align-items:center;justify-content:center;font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-weight:900;font-size:15px;color:#fff}
+.masthead .meta{color:#bbb;font-weight:600}
+.hero{display:grid;grid-template-columns:1.3fr 1fr}
+.hero-left{padding:80px 56px 56px;border-right:1px solid var(--rule);display:flex;flex-direction:column;background:var(--paper-soft)}
+.hero-issue{font-size:11px;font-weight:700;letter-spacing:0.22em;color:var(--vermillion);margin-bottom:32px}
+.hero-title{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:144px;line-height:0.95;font-weight:900;color:var(--ink);letter-spacing:-0.02em}
+.hero-title .row{display:block}
+.hero-sub{margin-top:28px;font-size:19px;color:var(--ink-3);max-width:520px;line-height:1.8;font-weight:600}
+.hero-divider{width:64px;height:2px;background:var(--vermillion);margin:36px 0 28px}
+.hero-meta{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--rule);padding-top:22px}
+.hero-meta-item{display:flex;flex-direction:column;gap:6px}
+.hero-meta-label{font-size:13px;color:var(--ink-mute);letter-spacing:0.16em;text-transform:uppercase;font-weight:700}
+.hero-meta-value{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:22px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-right{padding:56px;background:var(--paper);display:flex;flex-direction:column;gap:28px}
+.kpi{display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:24px}
+.kpi:last-child{border-bottom:none;padding-bottom:0}
+.kpi-label{font-size:14px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-3);font-weight:700;display:flex;align-items:center;gap:8px}
+.kpi-label-num{width:24px;height:24px;background:var(--ink);color:#fff;font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.kpi-value{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:72px;line-height:1;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:10px;letter-spacing:-0.02em}
+.kpi-unit{font-size:22px;color:var(--ink-3);font-weight:700;font-family:'Microsoft JhengHei','微軟正黑體',sans-serif}
+.kpi-meta{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;font-weight:700;flex-wrap:wrap}
+.kpi-delta{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;font-variant-numeric:tabular-nums;font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:14px;font-weight:800}
+.kpi-delta.up{background:var(--jade-bg);color:var(--jade)}
+.kpi-delta.down{background:var(--vermillion-bg);color:var(--vermillion)}
+.kpi-delta.flat{background:#f0f0ec;color:var(--ink-3)}
+.kpi-delta svg{width:9px;height:9px}
+.kpi-note{color:var(--ink-3);font-weight:600}
+.section{padding:88px 56px;border-bottom:1px solid var(--rule)}
+.section.alt{background:var(--paper-soft)}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;padding-bottom:24px;border-bottom:2px solid var(--ink);gap:32px}
+.section-num{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:14px;color:var(--vermillion);letter-spacing:0.2em;font-weight:800;margin-bottom:10px}
+.section-title{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:60px;line-height:1.05;font-weight:900;color:var(--ink);letter-spacing:-0.01em}
+.section-lead{font-size:16px;color:var(--ink-3);max-width:360px;text-align:right;line-height:1.7;font-weight:600}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)}
+.stat-card{background:var(--paper);padding:44px 40px}
+.stat-title{font-size:14px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-bottom:28px;display:flex;justify-content:space-between;align-items:center}
+.stat-title-tag{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:13px;color:var(--ink-mute);background:var(--paper-cream);padding:4px 10px;font-weight:700}
+.ad-list{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule)}
+.ad-item{padding:24px 12px;border-right:1px solid var(--rule);text-align:center}
+.ad-item:last-child{border-right:none}
+.ad-num{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:48px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.ad-num.up{color:var(--jade)}
+.ad-num.down{color:var(--vermillion)}
+.ad-num.flat{color:var(--ink-3)}
+.ad-label{font-size:14px;color:var(--ink-3);margin-top:12px;letter-spacing:0.1em;font-weight:600}
+.sectors-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.sectors-col-title{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:28px;font-weight:900;color:var(--ink);margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.sectors-col-title .badge{font-size:12px;font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;background:var(--ink);color:#fff;padding:4px 10px;letter-spacing:0.1em;font-weight:800}
+.sectors-col-title .badge.down{background:var(--vermillion)}
+.sectors-col-sub{font-size:14px;color:var(--ink-3);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--rule);font-weight:600}
+.sector-row{display:grid;grid-template-columns:96px 1fr 72px;align-items:center;gap:14px;padding:11px 0;border-bottom:1px dashed var(--rule-soft)}
+.sector-row:last-child{border-bottom:none}
+.sector-rank{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:13px;color:var(--ink-mute);text-align:right;font-weight:700}
+.sector-name{font-size:16px;font-weight:700;color:var(--ink)}
+.sector-bar{height:8px;background:var(--paper-cream);position:relative;overflow:hidden}
+.sector-bar-fill{position:absolute;left:0;top:0;bottom:0;background:var(--jade)}
+.sector-bar-fill.down{background:var(--vermillion)}
+.sector-pct{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:16px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.sector-pct.up{color:var(--jade)}
+.sector-pct.down{color:var(--vermillion)}
+.inst-summary{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:0;margin-bottom:56px;background:var(--ink);color:#fff;border-bottom:3px solid var(--vermillion)}
+.inst-summary-item{padding:36px 32px;border-right:1px solid #222}
+.inst-summary-item:last-child{border-right:none;background:#111}
+.inst-summary-label{font-size:13px;color:#ccc;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;margin-bottom:14px}
+.inst-summary-value{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:54px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.inst-summary-value .unit{font-size:18px;color:#ccc;margin-left:6px;font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-weight:700}
+.inst-summary-value.accent{color:#ff8a85}
+.inst-block-title{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:28px;font-weight:900;color:var(--ink);margin:40px 0 20px;display:flex;align-items:center;gap:12px}
+.inst-block-title .tag{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:12px;padding:4px 10px;background:var(--jade-bg);color:var(--jade);letter-spacing:0.1em;font-weight:800}
+.inst-block-title .tag.sell{background:var(--vermillion-bg);color:var(--vermillion)}
+.inst-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.inst-card{padding:18px 16px;background:var(--paper);border:1px solid var(--rule);display:flex;flex-direction:column;gap:8px;transition:transform 0.2s,border-color 0.2s;position:relative;overflow:hidden}
+.inst-card:hover{transform:translateY(-2px);border-color:var(--vermillion)}
+.inst-card::before{content:'';position:absolute;top:0;left:0;width:4px;bottom:0;background:var(--jade)}
+.inst-card.sell::before{background:var(--vermillion)}
+.inst-card-head{display:flex;justify-content:space-between;align-items:flex-start}
+.inst-card-code{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:13px;color:var(--ink-mute);font-weight:700;background:var(--paper-cream);padding:3px 8px}
+.inst-card-name{font-size:16px;font-weight:800;color:var(--ink);line-height:1.2}
+.inst-card-total{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:30px;font-weight:900;color:var(--jade);font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.inst-card-total.sell{color:var(--vermillion)}
+.inst-card-breakdown{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px dashed var(--rule-soft);font-weight:600}
+.inst-card-breakdown span{display:flex;justify-content:space-between;gap:8px}
+.inst-card-breakdown .key{color:var(--ink-mute)}
+.revenue-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.star-card{padding:28px 24px 24px;background:var(--paper);border:1px solid var(--rule);position:relative;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s}
+.star-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px -12px rgba(0,0,0,0.18)}
+.star-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.star-rank{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:13px;color:var(--gold);font-weight:800;letter-spacing:0.16em;margin-bottom:14px}
+.star-code{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:13px;color:var(--ink-mute);font-weight:700;margin-bottom:4px}
+.star-name{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:30px;font-weight:900;color:var(--ink);margin-bottom:18px;line-height:1.1}
+.star-price{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:38px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1;display:flex;align-items:baseline;gap:6px;letter-spacing:-0.02em}
+.star-price .unit{font-size:15px;color:var(--ink-3);font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-weight:700}
+.star-change{margin-top:8px;font-size:15px;font-weight:700;color:var(--jade);display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.star-divider{margin:18px 0 14px;height:1px;background:var(--rule-soft)}
+.star-volume{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;display:flex;justify-content:space-between;font-weight:600}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.news-col-title{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:26px;font-weight:900;color:var(--ink);margin-bottom:8px;padding-bottom:14px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center}
+.news-col-count{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:13px;background:var(--paper-cream);padding:5px 12px;color:var(--ink-3);font-weight:700}
+.news-col+.news-col-title,.news-col+.news-col .news-col-title,.news-grid .news-col+.news-col-title{margin-top:32px}
+.news-item{padding:16px 0;border-bottom:1px dashed var(--rule-soft);display:flex;gap:14px}
+.news-item:last-child{border-bottom:none}
+.news-time{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:13px;color:var(--ink-mute);font-weight:700;min-width:42px;padding-top:2px}
+.news-body{flex:1;min-width:0}
+.news-meta{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.news-code{font-family:'Microsoft JhengHei','微軟正黑體',sans-serif;font-size:13px;color:var(--ink-mute);font-weight:700}
+.news-name{font-size:15px;font-weight:800;color:var(--ink)}
+.news-subject{font-size:15px;color:var(--ink-3);line-height:1.6;font-weight:600}
+.news-empty{padding:14px 0;color:var(--ink-mute);font-size:14px;font-style:italic;font-weight:600}
+.footer{background:var(--ink);color:#bbb;padding:56px 56px 32px}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px}
+.footer-col h4{font-size:14px;color:#fff;letter-spacing:0.16em;text-transform:uppercase;font-weight:800;margin-bottom:18px}
+.footer-col p{font-size:14px;line-height:1.8;color:#ccc;font-weight:500}
+.footer-col a{color:#ff8a85;display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.footer-bottom{margin-top:40px;padding-top:24px;border-top:1px solid #2a2a2a;display:flex;justify-content:space-between;font-size:13px;color:#999;letter-spacing:0.1em;font-weight:600}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .hero-left{border-right:none;border-bottom:1px solid var(--rule);padding:48px 32px 40px}
+  .hero-right{padding:40px 32px}
+  .hero-title{font-size:72px}
+  .hero-meta{grid-template-columns:repeat(2,1fr)}
+  .stats-grid,.sectors-grid,.news-grid{grid-template-columns:1fr}
+  .inst-grid,.revenue-grid{grid-template-columns:repeat(2,1fr)}
+  .inst-summary{grid-template-columns:repeat(2,1fr)}
+  .section{padding:56px 32px}
+  .masthead,.footer{padding-left:32px;padding-right:32px}
+  .section-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .section-lead{text-align:left;max-width:100%}
+  .footer-inner{grid-template-columns:1fr;gap:32px}
+  .footer-bottom{flex-direction:column;gap:8px}
+  .masthead{flex-wrap:wrap;font-size:10px;line-height:1.5;padding-top:10px;padding-bottom:10px;gap:10px}
+  .masthead .brand{gap:10px;min-width:0}
+  .masthead .brand>span:last-child{white-space:normal}
+  .stat-title{flex-wrap:wrap;gap:6px;font-size:10px;letter-spacing:0.12em}
+  .stat-title-tag{white-space:normal;font-size:9px;padding:2px 6px}
+  .kpi-delta{flex-wrap:wrap;font-size:11px;padding:3px 8px}
+  .kpi-meta{flex-wrap:wrap;gap:6px}
+  .kpi-value{font-size:38px}
+  .kpi-unit{font-size:13px}
+  .ad-list{grid-template-columns:repeat(2,1fr);gap:0}
+  .ad-item{padding:14px 4px}
+  .ad-num{font-size:22px}
+  .stat-card{padding:28px 22px}
+  .inst-summary{padding:20px;gap:12px}
+  .inst-summary-item{padding:0}
+  .inst-summary-value{font-size:26px}
+  .inst-grid{gap:10px}
+  .inst-grid .inst-card{padding:14px 12px}
+  .inst-grid .inst-card-name{font-size:13px}
+  .inst-grid .inst-card-total{font-size:18px}
+  .news-col-title{font-size:16px}
+  .sectors-col-title{font-size:18px}
+  .sector-row{grid-template-columns:80px 1fr 58px;gap:10px;padding:9px 0}
+  .sector-name{font-size:12px}
+  .star-card{padding:22px 18px}
+  .star-name{font-size:18px}
+  .star-price{font-size:22px}
+  .revenue-grid{gap:12px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <div class="brand">
+    <span class="brand-mark">盤</span>
+    <span>TAIWAN STOCK DAILY · 台股每日盤後</span>
+  </div>
+  <div class="meta">Issue No. 037 · 2026.06.26 · FRIDAY</div>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-issue">VOL. 037 · WEEKLY SUMMARY · FRIDAY EDITION</div>
+      <h1 class="hero-title"><span class="row">台股</span><span class="row">盤後分析</span></h1>
+      <p class="hero-sub">台灣證券交易所與櫃買中心每日收盤後的結構化報告:大盤、法人、籌碼、營收亮點,以及當日重大訊息,完整呈現盤面脈動。</p>
+      <div class="hero-divider"></div>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Report Date</div>
+        <div class="hero-meta-value">2026.06.26</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Day</div>
+        <div class="hero-meta-value">週五</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Trading Day</div>
+        <div class="hero-meta-value">TWN-OPEN</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Read Time</div>
+        <div class="hero-meta-value">≈ 8 min</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="kpi">
+      <div class="kpi-label"><span class="kpi-label-num">01</span>加權指數 TAIEX</div>
+      <div class="kpi-value">22,345.67</div>
+      <div class="kpi-meta">
+        <span class="kpi-delta up"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M5 1L9 7H1z"/></svg>+120.50</span>
+        <span class="kpi-delta up">+0.54%</span>
+        <span class="kpi-note">收盤上漲</span>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="kpi-label-num">02</span>櫃買指數 OTC</div>
+      <div class="kpi-value">256.78</div>
+      <div class="kpi-meta">
+        <span class="kpi-delta up"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M5 1L9 7H1z"/></svg>+0.87</span>
+        <span class="kpi-delta up">+0.34%</span>
+        <span class="kpi-note">同步走揚</span>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span class="kpi-label-num">03</span>成交值 TOTAL TURNOVER</div>
+      <div class="kpi-value">2,110<span class="kpi-unit">億元</span></div>
+      <div class="kpi-meta">
+        <span class="kpi-delta flat">上市 1,890 · 上櫃 220</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="section-num">SECTION 02 · OVERVIEW</div>
+      <h2 class="section-title">今日速覽</h2>
+    </div>
+    <p class="section-lead">當日漲跌結構與三大法人彙總,以最少雜訊看清盤面情緒。</p>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-title">
+        <span>漲跌家數 · ADVANCE / DECLINE</span>
+        <span class="stat-title-tag">TWSE+TPEx</span>
+      </div>
+      <div class="ad-list">
+        <div class="ad-item"><div class="ad-num up">37</div><div class="ad-label">上漲</div></div>
+        <div class="ad-item"><div class="ad-num up">0</div><div class="ad-label">漲停</div></div>
+        <div class="ad-item"><div class="ad-num down">0</div><div class="ad-label">下跌</div></div>
+        <div class="ad-item"><div class="ad-num down">0</div><div class="ad-label">跌停</div></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">
+        <span>三大法人 · INSTITUTIONAL NET BUY</span>
+        <span class="stat-title-tag">合計 +14,630 張</span>
+      </div>
+      <div class="ad-list">
+        <div class="ad-item"><div class="ad-num up">+10,846</div><div class="ad-label">外資</div></div>
+        <div class="ad-item"><div class="ad-num up">+3,005</div><div class="ad-label">投信</div></div>
+        <div class="ad-item"><div class="ad-num up">+780</div><div class="ad-label">自營商</div></div>
+        <div class="ad-item"><div class="ad-num up">+14,630</div><div class="ad-label">合計</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="section-num">SECTION 03 · SECTORS</div>
+      <h2 class="section-title">類股表現</h2>
+    </div>
+    <p class="section-lead">28 類股依當日漲跌排序,前半為資金聚焦的主流族群,後半為弱勢整理的類股。</p>
+  </div>
+  <div class="sectors-grid">
+    <div class="sectors-col">
+      <div class="sectors-col-title"><span class="badge">TOP 10</span>領漲類股</div>
+      <div class="sectors-col-sub">當日漲幅前 10 名類股</div>
+      <div class="sector-row"><span class="sector-name">光電業</span><span class="sector-bar"><span class="sector-bar-fill" style="width:100%"></span></span><span class="sector-pct up">+2.77%</span></div>
+      <div class="sector-row"><span class="sector-name">生技醫療</span><span class="sector-bar"><span class="sector-bar-fill" style="width:97%"></span></span><span class="sector-pct up">+2.70%</span></div>
+      <div class="sector-row"><span class="sector-name">航運業</span><span class="sector-bar"><span class="sector-bar-fill" style="width:97%"></span></span><span class="sector-pct up">+2.70%</span></div>
+      <div class="sector-row"><span class="sector-name">汽車工業</span><span class="sector-bar"><span class="sector-bar-fill" style="width:95%"></span></span><span class="sector-pct up">+2.64%</span></div>
+      <div class="sector-row"><span class="sector-name">電機機械</span><span class="sector-bar"><span class="sector-bar-fill" style="width:89%"></span></span><span class="sector-pct up">+2.48%</span></div>
+      <div class="sector-row"><span class="sector-name">電子零組件</span><span class="sector-bar"><span class="sector-bar-fill" style="width:89%"></span></span><span class="sector-pct up">+2.48%</span></div>
+      <div class="sector-row"><span class="sector-name">鋼鐵工業</span><span class="sector-bar"><span class="sector-bar-fill" style="width:87%"></span></span><span class="sector-pct up">+2.43%</span></div>
+      <div class="sector-row"><span class="sector-name">半導體業</span><span class="sector-bar"><span class="sector-bar-fill" style="width:66%"></span></span><span class="sector-pct up">+1.85%</span></div>
+      <div class="sector-row"><span class="sector-name">資訊服務</span><span class="sector-bar"><span class="sector-bar-fill" style="width:53%"></span></span><span class="sector-pct up">+1.49%</span></div>
+      <div class="sector-row"><span class="sector-name">塑膠工業</span><span class="sector-bar"><span class="sector-bar-fill" style="width:52%"></span></span><span class="sector-pct up">+1.46%</span></div>
+    </div>
+    <div class="sectors-col">
+      <div class="sectors-col-title"><span class="badge down">BOTTOM 10</span>弱勢類股</div>
+      <div class="sectors-col-sub">當日跌幅前 10 名類股</div>
+      <div class="sector-row"><span class="sector-name">觀光餐旅</span><span class="sector-bar"><span class="sector-bar-fill down" style="width:100%"></span></span><span class="sector-pct down">-2.31%</span></div>
+      <div class="sector-row"><span class="sector-name">電器電纜</span><span class="sector-bar"><span class="sector-bar-fill down" style="width:59%"></span></span><span class="sector-pct down">-1.36%</span></div>
+      <div class="sector-row"><span class="sector-name">電腦及週邊</span><span class="sector-bar"><span class="sector-bar-fill down" style="width:43%"></span></span><span class="sector-pct down">-0.99%</span></div>
+      <div class="sector-row"><span class="sector-name">玻璃陶瓷</span><span class="sector-bar"><span class="sector-bar-fill down" style="width:29%"></span></span><span class="sector-pct down">-0.66%</span></div>
+      <div class="sector-row"><span class="sector-name">電子通路</span><span class="sector-bar"><span class="sector-bar-fill down" style="width:26%"></span></span><span class="sector-pct down">-0.61%</span></div>
+      <div class="sector-row"><span class="sector-name">紡織纖維</span><span class="sector-bar"><span class="sector-bar-fill down" style="width:26%"></span></span><span class="sector-pct down">-0.60%</span></div>
+      <div class="sector-row"><span class="sector-name">橡膠工業</span><span class="sector-bar"><span class="sector-bar-fill down" style="width:23%"></span></span><span class="sector-pct down">-0.52%</span></div>
+      <div class="sector-row"><span class="sector-name">建材營造</span><span class="sector-bar"><span class="sector-bar-fill down" style="width:23%"></span></span><span class="sector-pct down">-0.52%</span></div>
+      <div class="sector-row"><span class="sector-name">通信網路</span><span class="sector-bar"><span class="sector-bar-fill down" style="width:22%"></span></span><span class="sector-pct down">-0.50%</span></div>
+      <div class="sector-row"><span class="sector-name">食品工業</span><span class="sector-bar"><span class="sector-bar-fill down" style="width:20%"></span></span><span class="sector-pct down">-0.47%</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="section-head">
+    <div>
+      <div class="section-num">SECTION 04 · INSTITUTIONAL FLOW</div>
+      <h2 class="section-title">法人動向</h2>
+    </div>
+    <p class="section-lead">三大法人買賣超 Top 10,以及調節最顯著個股,鎖定資金輪動節奏。</p>
+  </div>
+  <div class="inst-summary">
+    <div class="inst-summary-item">
+      <div class="inst-summary-label">外資 Foreign</div>
+      <div class="inst-summary-value">+10,846<span class="unit">張</span></div>
+    </div>
+    <div class="inst-summary-item">
+      <div class="inst-summary-label">投信 Investment Trust</div>
+      <div class="inst-summary-value">+3,005<span class="unit">張</span></div>
+    </div>
+    <div class="inst-summary-item">
+      <div class="inst-summary-label">自營商 Dealer</div>
+      <div class="inst-summary-value">+780<span class="unit">張</span></div>
+    </div>
+    <div class="inst-summary-item">
+      <div class="inst-summary-label">合計 Total</div>
+      <div class="inst-summary-value accent">+14,630<span class="unit">張</span></div>
+    </div>
+  </div>
+  <div class="inst-block-title">法人買超 Top 10 <span class="tag">BUY</span></div>
+  <div class="inst-grid">
+    <div class="inst-card"><div class="inst-card-head"><span class="inst-card-code">2330</span></div><div class="inst-card-name">台積電</div><div class="inst-card-total">+5,580,245</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>4,345,678</span></span><span><span class="key">投信</span><span>1,034,567</span></span><span><span class="key">自營</span><span>200,000</span></span></div></div>
+    <div class="inst-card"><div class="inst-card-head"><span class="inst-card-code">2603</span></div><div class="inst-card-name">長榮</div><div class="inst-card-total">+3,500,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>3,000,000</span></span><span><span class="key">投信</span><span>400,000</span></span><span><span class="key">自營</span><span>100,000</span></span></div></div>
+    <div class="inst-card"><div class="inst-card-head"><span class="inst-card-code">2881</span></div><div class="inst-card-name">富邦金</div><div class="inst-card-total">+3,200,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>3,000,000</span></span><span><span class="key">投信</span><span>100,000</span></span><span><span class="key">自營</span><span>100,000</span></span></div></div>
+    <div class="inst-card"><div class="inst-card-head"><span class="inst-card-code">2884</span></div><div class="inst-card-name">玉山金</div><div class="inst-card-total">+2,070,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>2,000,000</span></span><span><span class="key">投信</span><span>50,000</span></span><span><span class="key">自營</span><span>20,000</span></span></div></div>
+    <div class="inst-card"><div class="inst-card-head"><span class="inst-card-code">2454</span></div><div class="inst-card-name">聯發科</div><div class="inst-card-total">+1,500,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>1,000,000</span></span><span><span class="key">投信</span><span>400,000</span></span><span><span class="key">自營</span><span>100,000</span></span></div></div>
+    <div class="inst-card"><div class="inst-card-head"><span class="inst-card-code">2303</span></div><div class="inst-card-name">聯電</div><div class="inst-card-total">+1,300,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>1,000,000</span></span><span><span class="key">投信</span><span>200,000</span></span><span><span class="key">自營</span><span>100,000</span></span></div></div>
+    <div class="inst-card"><div class="inst-card-head"><span class="inst-card-code">1301</span></div><div class="inst-card-name">台塑</div><div class="inst-card-total">+1,150,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>1,000,000</span></span><span><span class="key">投信</span><span>100,000</span></span><span><span class="key">自營</span><span>50,000</span></span></div></div>
+    <div class="inst-card"><div class="inst-card-head"><span class="inst-card-code">2382</span></div><div class="inst-card-name">廣達</div><div class="inst-card-total">+1,150,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>1,000,000</span></span><span><span class="key">投信</span><span>100,000</span></span><span><span class="key">自營</span><span>50,000</span></span></div></div>
+    <div class="inst-card"><div class="inst-card-head"><span class="inst-card-code">2885</span></div><div class="inst-card-name">元大金</div><div class="inst-card-total">+1,070,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>1,000,000</span></span><span><span class="key">投信</span><span>50,000</span></span><span><span class="key">自營</span><span>20,000</span></span></div></div>
+    <div class="inst-card"><div class="inst-card-head"><span class="inst-card-code">2886</span></div><div class="inst-card-name">兆豐金</div><div class="inst-card-total">+1,040,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>1,000,000</span></span><span><span class="key">投信</span><span>20,000</span></span><span><span class="key">自營</span><span>20,000</span></span></div></div>
+  </div>
+  <div class="inst-block-title">法人賣超 Top <span class="tag sell">SELL</span></div>
+  <div class="inst-grid">
+    <div class="inst-card sell"><div class="inst-card-head"><span class="inst-card-code">2317</span></div><div class="inst-card-name">鴻海</div><div class="inst-card-total sell">-3,500,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>-4,000,000</span></span><span><span class="key">投信</span><span>+400,000</span></span><span><span class="key">自營</span><span>+100,000</span></span></div></div>
+    <div class="inst-card sell"><div class="inst-card-head"><span class="inst-card-code">2882</span></div><div class="inst-card-name">國泰金</div><div class="inst-card-total sell">-1,900,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>-2,000,000</span></span><span><span class="key">投信</span><span>+200,000</span></span><span><span class="key">自營</span><span>-100,000</span></span></div></div>
+    <div class="inst-card sell"><div class="inst-card-head"><span class="inst-card-code">2002</span></div><div class="inst-card-name">中鋼</div><div class="inst-card-total sell">-1,150,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>-1,000,000</span></span><span><span class="key">投信</span><span>-100,000</span></span><span><span class="key">自營</span><span>-50,000</span></span></div></div>
+    <div class="inst-card sell"><div class="inst-card-head"><span class="inst-card-code">1101</span></div><div class="inst-card-name">台泥</div><div class="inst-card-total sell">-1,030,000</div><div class="inst-card-breakdown"><span><span class="key">外資</span><span>-1,000,000</span></span><span><span class="key">投信</span><span>-50,000</span></span><span><span class="key">自營</span><span>+20,000</span></span></div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="section-num">SECTION 05 · REVENUE STARS</div>
+      <h2 class="section-title">營收亮點股</h2>
+    </div>
+    <p class="section-lead">量增價漲的中小型股,具備基本面與技術面同步轉強的特徵。</p>
+  </div>
+  <div class="revenue-grid">
+    <div class="star-card"><div class="star-rank">★ STAR · 01</div><div class="star-code">2881</div><div class="star-name">富邦金</div><div class="star-price">87.0<span class="unit">元</span></div><div class="star-change">▲ +1.75%</div><div class="star-divider"></div><div class="star-volume"><span>VOL</span><span>56,789 張</span></div></div>
+    <div class="star-card"><div class="star-rank">★ STAR · 02</div><div class="star-code">2603</div><div class="star-name">長榮</div><div class="star-price">177.8<span class="unit">元</span></div><div class="star-change">▲ +1.48%</div><div class="star-divider"></div><div class="star-volume"><span>VOL</span><span>45,678 張</span></div></div>
+    <div class="star-card"><div class="star-rank">★ STAR · 03</div><div class="star-code">2303</div><div class="star-name">聯電</div><div class="star-price">56.3<span class="unit">元</span></div><div class="star-change">▲ +0.90%</div><div class="star-divider"></div><div class="star-volume"><span>VOL</span><span>45,678 張</span></div></div>
+    <div class="star-card"><div class="star-rank">★ STAR · 04</div><div class="star-code">2317</div><div class="star-name">鴻海</div><div class="star-price">110.0<span class="unit">元</span></div><div class="star-change">▲ +2.33%</div><div class="star-divider"></div><div class="star-volume"><span>VOL</span><span>34,567 張</span></div></div>
+    <div class="star-card"><div class="star-rank">★ STAR · 05</div><div class="star-code">2882</div><div class="star-name">國泰金</div><div class="star-price">66.5<span class="unit">元</span></div><div class="star-change">▲ +1.99%</div><div class="star-divider"></div><div class="star-volume"><span>VOL</span><span>34,567 張</span></div></div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="section-head">
+    <div>
+      <div class="section-num">SECTION 06 · MAJOR NEWS</div>
+      <h2 class="section-title">今日重大訊息</h2>
+    </div>
+    <p class="section-lead">依主題分類整理當日重大訊息,聚焦併購、增資、處分、訴訟、股利與營運動態。</p>
+  </div>
+  <div class="news-grid">
+    <div>
+      <div class="news-col-title">併購 M&amp;A<span class="news-col-count">5</span></div>
+      <div class="news-item"><span class="news-time">14:30</span><div class="news-body"><div class="news-meta"><span class="news-code">2330</span><span class="news-name">台積電</span></div><div class="news-subject">公告 114 年 6 月份合併營收,達新台幣 2,358 億元</div></div></div>
+      <div class="news-item"><span class="news-time">13:00</span><div class="news-body"><div class="news-meta"><span class="news-code">3008</span><span class="news-name">大立光</span></div><div class="news-subject">公告 6 月合併營收 56.8 億元,月增 23%,年增 45%</div></div></div>
+      <div class="news-item"><span class="news-time">11:45</span><div class="news-body"><div class="news-meta"><span class="news-code">2002</span><span class="news-name">中鋼</span></div><div class="news-subject">公告 6 月合併營收 358 億元,月增 12%,年增 8%</div></div></div>
+      <div class="news-item"><span class="news-time">11:00</span><div class="news-body"><div class="news-meta"><span class="news-code">4904</span><span class="news-name">遠傳</span></div><div class="news-subject">公告與新光人壽策略聯盟,共同開發數位金融服務</div></div></div>
+      <div class="news-item"><span class="news-time">10:30</span><div class="news-body"><div class="news-meta"><span class="news-code">8044</span><span class="news-name">網家</span></div><div class="news-subject">公告 6 月合併營收 48 億元,月增 5%,年增 12%</div></div></div>
+      <div class="news-col-title" style="margin-top:36px">增資 CAPITAL<span class="news-col-count">2</span></div>
+      <div class="news-item"><span class="news-time">14:15</span><div class="news-body"><div class="news-meta"><span class="news-code">2317</span><span class="news-name">鴻海</span></div><div class="news-subject">董事會決議辦理現金增資發行普通股 5 億股</div></div></div>
+      <div class="news-item"><span class="news-time">11:30</span><div class="news-body"><div class="news-meta"><span class="news-code">2379</span><span class="news-name">瑞昱</span></div><div class="news-subject">公告股東會通過盈餘轉增資發行新股 3,000 萬股</div></div></div>
+    </div>
+    <div>
+      <div class="news-col-title">處分資產 DISPOSAL<span class="news-col-count">2</span></div>
+      <div class="news-item"><span class="news-time">13:15</span><div class="news-body"><div class="news-meta"><span class="news-code">1101</span><span class="news-name">台泥</span></div><div class="news-subject">董事會決議處分資產,預計處分利益 12 億元</div></div></div>
+      <div class="news-item"><span class="news-time">10:45</span><div class="news-body"><div class="news-meta"><span class="news-code">3231</span><span class="news-name">緯創</span></div><div class="news-subject">公告處分子公司股權,處分利益 8.5 億元</div></div></div>
+      <div class="news-col-title" style="margin-top:36px">股利 DIVIDEND<span class="news-col-count">1</span></div>
+      <div class="news-item"><span class="news-time">13:30</span><div class="news-body"><div class="news-meta"><span class="news-code">2882</span><span class="news-name">國泰金</span></div><div class="news-subject">公告 113 年度股利,每股配發現金股利 2.5 元</div></div></div>
+      <div class="news-col-title" style="margin-top:36px">訴訟 LITIGATION<span class="news-col-count">0</span></div>
+      <div class="news-empty">當日無相關公告</div>
+    </div>
+    <div>
+      <div class="news-col-title">營運 OPERATIONS<span class="news-col-count">5</span></div>
+      <div class="news-item"><span class="news-time">14:00</span><div class="news-body"><div class="news-meta"><span class="news-code">2454</span><span class="news-name">聯發科</span></div><div class="news-subject">與客戶簽訂長期供貨合約,預計挹注年營收 300 億元</div></div></div>
+      <div class="news-item"><span class="news-time">12:15</span><div class="news-body"><div class="news-meta"><span class="news-code">2615</span><span class="news-name">萬海</span></div><div class="news-subject">公告 6 月營收,達 165 億元,月增 18%,年增 35%</div></div></div>
+      <div class="news-item"><span class="news-time">12:00</span><div class="news-body"><div class="news-meta"><span class="news-code">6669</span><span class="news-name">緯穎</span></div><div class="news-subject">公告接獲美系客戶 AI 加速器大單,預計 Q4 開始出貨</div></div></div>
+      <div class="news-item"><span class="news-time">10:15</span><div class="news-body"><div class="news-meta"><span class="news-code">9914</span><span class="news-name">美利達</span></div><div class="news-subject">公告歐洲市場庫存去化告一段落,Q3 訂單回溫</div></div></div>
+      <div class="news-item"><span class="news-time">09:45</span><div class="news-body"><div class="news-meta"><span class="news-code">3034</span><span class="news-name">聯詠</span></div><div class="news-subject">公告與面板廠簽訂 DDIC 長約,預計挹注年營收 50 億元</div></div></div>
+      <div class="news-col-title" style="margin-top:36px">其他 OTHERS<span class="news-col-count">4</span></div>
+      <div class="news-item"><span class="news-time">13:45</span><div class="news-body"><div class="news-meta"><span class="news-code">2603</span><span class="news-name">長榮</span></div><div class="news-subject">公告 114 年第二季每股盈餘 8.52 元,創單季新高</div></div></div>
+      <div class="news-item"><span class="news-time">12:45</span><div class="news-body"><div class="news-meta"><span class="news-code">2382</span><span class="news-name">廣達</span></div><div class="news-subject">與策略夥伴簽訂技術合作協議,共同開發 AI 伺服器</div></div></div>
+      <div class="news-item"><span class="news-time">12:30</span><div class="news-body"><div class="news-meta"><span class="news-code">2891</span><span class="news-name">中信金</span></div><div class="news-subject">公告取得越南子公司增資核准,預計增資 3 億美元</div></div></div>
+      <div class="news-item"><span class="news-time">11:15</span><div class="news-body"><div class="news-meta"><span class="news-code">3037</span><span class="news-name">欣興</span></div><div class="news-subject">公告 ABF 載板新產線完工,預計 Q3 量產</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>免責聲明 · DISCLAIMER</h4>
+      <p>本報告由公開資料(TWSE / TPEx / MOPS)自動彙整,僅供研究與參考,不構成任何投資建議。投資人應自行判斷並承擔風險。所有數據以原始公告為準。</p>
+    </div>
+    <div class="footer-col">
+      <h4>資料來源 · SOURCES</h4>
+      <a>TWSE · 台灣證券交易所</a>
+      <a>TPEx · 證券櫃檯買賣中心</a>
+      <a>MOPS · 公開資訊觀測站</a>
+    </div>
+    <div class="footer-col">
+      <h4>產出 · META</h4>
+      <p>Generated: 2026-06-28 13:57</p>
+      <p style="margin-top:6px">Pipeline · TWSE+TPEx+MOPS<br>Renderer · WeasyPrint v60<br>Issue No. 037</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TAIWAN STOCK DAILY · 台股盤後分析電子報</span>
+    <span>VOL.037 · FRIDAY · 2026.06.26</span>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
